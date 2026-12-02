@@ -44,13 +44,16 @@ def load_models():
 
 @st.cache_resource
 def load_yolo():
-    if not YOLO_WEIGHTS.exists():
+    resolved = YOLO_WEIGHTS.resolve()
+    if not resolved.exists():
+        st.error(f"YOLO weights not found at: {resolved} (cwd: {Path.cwd()})")
         return None
     try:
         from ultralytics import YOLO
-    except ImportError:
+        return YOLO(str(resolved))
+    except Exception as e:
+        st.error(f"YOLO load failed: {type(e).__name__}: {e}")
         return None
-    return YOLO(str(YOLO_WEIGHTS))
 
 
 try:
