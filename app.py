@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import streamlit as st
 from PIL import Image, ImageDraw
 
-import train_bukotype as tb  # reuses the exact feature code from training
+import train_bukotype as tb
 
 STAGE_TO_NAME = {stage: name for name, stage in tb.IMAGE_TO_STAGE.items()}  # immature -> malauhog
 CONFIDENCE_MIN = 0.50
